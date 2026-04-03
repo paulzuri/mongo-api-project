@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .action-button {
+            text-align: center;
+            background-color: blue;
+            color: white;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            font-size: medium;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        h1, h3, p {
+            text-align: center;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+
+        #button-container {
+            text-align: center;
+        }
+
+        #get-button {
+            background-color: green;
+        }
+
+        #put-button {
+            background-color: darkorange;
+        }
+
+        #delete-button {
+            background-color: red;
+        }
+    </style>
+</head>
+<body>
+    <h1>Crud test app</h1>
+    <div id="button-container">
+        <button class="action-button" id="get-button">GET (read)</button>
+        <button class="action-button" id="post-button">POST (create)</button>
+        <button class="action-button" id="put-button">PUT (update)</button>
+        <button class="action-button" id="delete-button">DELETE (self-explanatory)</button>
+    </div>
+    
+
+    <h3>results</h3>
+
+    <p id="test-area">hello, press the get button to see me change</p>
+
+    <script>
+        const get_button = document.getElementById("get-button");
+        const test_area = document.getElementById("test-area")
+        const post_button = document.getElementById("post-button");
+
+        get_button.addEventListener('click', async () => {
+            test_area.innerHTML = "loading...";
+
+            try {
+                const response = await fetch("http://127.0.0.1:8000/", {
+                    method: "GET"
+                });
+
+                
+                if (!response.ok) {
+                    throw new Error("network response failed");
+                }
+
+                const data = await response.json();
+
+                test_area.innerHTML = JSON.stringify(data)
+            }
+            catch (error) {
+                test_area.innerHTML = "error: " + error.message;
+            }
+        });
+
+        post_button.addEventListener('click', () => {
+            test_area.innerHTML = "I have returned"
+        });
+    </script>
+</body>
+</html>
